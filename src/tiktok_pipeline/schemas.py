@@ -18,6 +18,7 @@ class Product(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    kind: Literal["product"] = "product"
     slug: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{1,60}$")
     name: str = Field(min_length=2, max_length=120)
     features: list[str] = Field(min_length=1, max_length=12)
@@ -41,6 +42,52 @@ class Product(BaseModel):
     def facts_text(self) -> str:
         """All fact strings joined (for number checks)."""
         return " ".join([self.name, self.audience, *self.features])
+
+
+class TopicFact(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    text: str = Field(min_length=3, max_length=300)
+    source: str = Field(min_length=3, max_length=300,
+                        description="Where the fact comes from: own measurement/experience, manual, official URL")
+
+
+class Topic(BaseModel):
+    """Informational video (tips, myth vs fact, checklist). No price, no product claims."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["topic"]
+    slug: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{1,60}$")
+    title: str = Field(min_length=2, max_length=120)
+    format: Literal["tips", "myth_fact", "checklist", "how_to", "comparison"] = "tips"
+    facts: list[TopicFact] = Field(min_length=2, max_length=10)
+    audience: str = Field(min_length=3, max_length=200)
+    lang: Lang = "ms"
+    niche: Niche = "home_kitchen"
+
+    price: None = None  # topics never carry a price
+
+    @property
+    def name(self) -> str:
+        return self.title
+
+    @property
+    def features(self) -> list[str]:
+        return [f.text for f in self.facts]
+
+    def fact_ids(self) -> set[str]:
+        return {"audience"} | {f"f{i}" for i in range(len(self.facts))}
+
+    def facts_text(self) -> str:
+        return " ".join([self.title, self.audience, *self.features])
+
+
+FactSheet = Product | Topic
+
+
+def parse_factsheet(data: dict) -> FactSheet:
+    return Topic.model_validate(data) if data.get("kind") == "topic" else Product.model_validate(data)
 
 
 class Segment(BaseModel):
@@ -88,7 +135,7 @@ class Script(BaseModel):
 MIN_WORDS, MAX_WORDS = 35, 55  # spoken words; ms-MY voice at +10% ~= 20-32s
 
 
-def check_script_against_product(script: Script, product: Product) -> None:
+def check_script_against_product(script: Script, product: "Product | Topic") -> None:
     """Grounding checks that need the product. Raises ValueError with all problems."""
     problems: list[str] = []
     valid = product.fact_ids()

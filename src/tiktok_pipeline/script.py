@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from .config import PROMPTS_DIR
 from .jsonutil import extract_json
 from .llm import ChatFn, Messages
-from .schemas import Product, Script, check_script_against_product
+from .schemas import FactSheet as Product, Script, Topic, check_script_against_product
 
 T = TypeVar("T")
 MAX_ATTEMPTS = 3
@@ -73,7 +73,8 @@ def product_json(product: Product) -> str:
 def generate_script(
     product: Product, chat: ChatFn, model: str, *, qa_feedback: str | None = None
 ) -> Script:
-    prompt = load_prompt("script.md", PRODUCT_JSON=product_json(product))
+    template = "topic.md" if isinstance(product, Topic) else "script.md"
+    prompt = load_prompt(template, PRODUCT_JSON=product_json(product))
     if qa_feedback:
         prompt += (
             "\n\n## A previous script FAILED QA. Do not repeat these problems:\n" + qa_feedback

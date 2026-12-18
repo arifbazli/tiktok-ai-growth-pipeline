@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .schemas import Product, Script
+from .schemas import FactSheet as Product, Script
 
 
 def build_checklist(script: Script, product: Product, *, duration_s: float, n_visuals: int,
@@ -17,6 +17,9 @@ def build_checklist(script: Script, product: Product, *, duration_s: float, n_vi
     if n_visuals < 3:
         warn.append(f"> ⚠️ Only {n_visuals} visual(s). 4–8 shots (ideally real phone clips) hold attention better.")
     warnings = ("\n".join(warn) + "\n\n") if warn else ""
+    price_line = (f"- [ ] Price said (RM{product.price:.2f}) is still the current price; if not, regenerate.\n"
+                  if product.price is not None else
+                  "- [ ] No price or product claim is said (topic video); every tip matches its source.\n")
 
     return f"""# Post checklist — {product.name}
 
@@ -29,15 +32,14 @@ def build_checklist(script: Script, product: Product, *, duration_s: float, n_vi
 ```
 
 ## Before you tap Post
-- [ ] Watched the whole video once: audio, captions and visuals match the product.
+- [ ] Watched the whole video once: audio, captions and visuals match the facts.
 - [ ] **AI-generated content label ON** in the post settings (the voice-over is synthetic).
       Confirm where the setting is in your current app version.
 - [ ] Caption pasted exactly; line 1 contains the search keyword; 3–5 hashtags.
 - [ ] Music (optional): only from TikTok's **Commercial Music Library**, low volume under the voice.
 - [ ] Every image/clip is **mine or licensed** (no seller/marketplace photos without permission).
-- [ ] Every spoken claim is in `script.json` and traceable to the product facts (`refs`).
-- [ ] Price said (RM{product.price:.2f}) is still the current price; if not, regenerate.
-- [ ] **Disclosure:** no affiliate link in Stage 1. If the product was gifted or you were paid,
+- [ ] Every spoken claim is in `script.json` and traceable to the facts (`refs`).
+{price_line}- [ ] **Disclosure:** no affiliate link in Stage 1. If the product was gifted or you were paid,
       turn on TikTok's content disclosure / branded content setting before posting.
 - [ ] No follow-for-follow, no engagement bait in caption or comments.
 - [ ] Cover frame shows the keyword text.

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .checklist import build_checklist
 from .qa import rule_check
-from .schemas import Product, Script, check_script_against_product
+from .schemas import FactSheet as Product, Script, check_script_against_product
 from .tts import (TTSFn, cues_to_dicts, edge_tts_synthesize, group_cues, speech_text, to_ass, to_srt)
 from .video import (IMAGE_EXT, MediaError, assert_tiktok_spec, concat, final_mux, find_visuals, kenburns,
                     make_placeholders, phone_clip, plan_slots, probe_duration, probe_video, require_tools)

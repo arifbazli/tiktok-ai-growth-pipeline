@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .llm import ChatFn
 from .qa import format_issues, run_qa
-from .schemas import Product, Script
+from .schemas import FactSheet as Product, Script, parse_factsheet
 from .script import generate_script
 
 QA_ROUNDS = 2
@@ -21,7 +21,12 @@ class QAFailed(RuntimeError):
 
 
 def load_product(path: Path) -> Product:
-    return Product.model_validate_json(Path(path).read_text(encoding="utf-8"))
+    """Load products/<slug>.json (Product) or topics/<slug>.json (kind: topic)."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{path} is not valid JSON: {e}") from e
+    return parse_factsheet(data)
 
 
 def _write(path: Path, obj: dict) -> None:

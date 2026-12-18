@@ -6,7 +6,7 @@ import json
 import re
 
 from .llm import ChatFn
-from .schemas import Product, QAIssue, QAResult, Script
+from .schemas import FactSheet as Product, QAIssue, QAResult, Script
 from .script import call_validated, load_prompt, product_json
 
 # (rule, pattern). Case-insensitive, word-bounded. English + Bahasa Melayu.
@@ -44,7 +44,10 @@ def _num(s: str) -> float:
 
 def rule_check(script: Script, product: Product) -> list[QAIssue]:
     issues: list[QAIssue] = []
-    allowed_numbers = {_num(n) for n in _NUM_RE.findall(product.facts_text())} | {round(product.price, 2)}
+    allowed_numbers = {_num(n) for n in _NUM_RE.findall(product.facts_text())}
+    allowed_numbers.add(float(len(product.features)))  # "3 benda" when listing 3 facts
+    if product.price is not None:
+        allowed_numbers.add(round(product.price, 2))
     for loc, text in script.checked_texts().items():
         for rule, rx in _BANNED_RE:
             for m in rx.finditer(text):
@@ -54,15 +57,16 @@ def rule_check(script: Script, product: Product) -> list[QAIssue]:
         for m in _PRICE_RE.finditer(text):
             price_spans.append(m.span())
             value = _num(m.group(1) or m.group(2))
-            if value != round(product.price, 2):
-                issues.append(QAIssue(rule="price_not_in_facts", location=loc, quote=m.group(0),
-                                      reason=f"only RM{product.price:.2f} is in the facts"))
+            if product.price is None or value != round(product.price, 2):
+                allowed = f"only RM{product.price:.2f} is in the facts" if product.price is not None \
+                    else "topic videos must not mention prices"
+                issues.append(QAIssue(rule="price_not_in_facts", location=loc, quote=m.group(0), reason=allowed))
         for m in _NUM_RE.finditer(text):
             if any(a <= m.start() < b for a, b in price_spans):
                 continue
             if _num(m.group(0)) not in allowed_numbers:
                 issues.append(QAIssue(rule="invented_fact", location=loc, quote=m.group(0),
-                                      reason="number does not appear in the product facts"))
+                                      reason="number does not appear in the facts"))
     return issues
 
 

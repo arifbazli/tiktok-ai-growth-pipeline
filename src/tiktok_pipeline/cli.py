@@ -21,7 +21,7 @@ EXIT_OK, EXIT_USAGE, EXIT_QA, EXIT_GEN, EXIT_TTS, EXIT_RENDER = 0, 1, 2, 3, 4, 5
 def cmd_script(args: argparse.Namespace) -> int:
     try:
         product = load_product(Path(args.product))
-    except (OSError, ValidationError) as e:
+    except (OSError, ValueError) as e:
         print(f"ERROR: invalid product file {args.product}:\n{e}", file=sys.stderr)
         return EXIT_USAGE
     try:
@@ -64,7 +64,10 @@ def cmd_render(args: argparse.Namespace) -> int:
     from .render import MediaError, RenderError, load_approved_script, render
     from .tts import TTSError
 
-    product_path = Path(args.product or ROOT / "products" / f"{args.slug}.json")
+    default = ROOT / "products" / f"{args.slug}.json"
+    if not default.exists() and (ROOT / "topics" / f"{args.slug}.json").exists():
+        default = ROOT / "topics" / f"{args.slug}.json"
+    product_path = Path(args.product or default)
     script_path = Path(args.script or ROOT / "content" / "scripts" / f"{args.slug}.{args.lang}.json")
     try:
         product = load_product(product_path)
@@ -103,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("slug")
     r.add_argument("--lang", default="ms", choices=["ms", "en"])
     r.add_argument("--script", help="default: content/scripts/<slug>.<lang>.json")
-    r.add_argument("--product", help="default: products/<slug>.json")
+    r.add_argument("--product", help="default: products/<slug>.json or topics/<slug>.json")
     r.add_argument("--input", default=str(ROOT / "input"), help="root with images/<slug>/ and clips/<slug>/")
     r.add_argument("--placeholders", action="store_true", help="TEST ONLY: generated images if none found")
     r.set_defaults(func=cmd_render)
