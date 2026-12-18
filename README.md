@@ -16,7 +16,7 @@ products/*.json -> script (LLM via OmniRoute, local) -> QA -> human review
 | 2 | Scaffold | done |
 | 3 | LLM + QA + tests | done |
 | 4 | TTS + video + checklist | done |
-| 5 | Actions + Releases | todo |
+| 5 | Actions + Releases | done |
 | 6 | Daily ops scripts + tracker | todo |
 
 ## Setup (Debian/WSL)

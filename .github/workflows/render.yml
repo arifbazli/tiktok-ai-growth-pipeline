@@ -92,7 +92,7 @@ jobs:
         run: |
           set -euo pipefail
           rel="output/$SLUG/release"
-          tag="${SLUG}-${LANG_CODE}-$(date -u +%Y%m%d-%H%M)-r${GITHUB_RUN_NUMBER}"
+          tag="${SLUG}-${LANG_CODE}-$(date -u +%Y%m%d-%H%M)-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           title="$SLUG ($LANG_CODE) $(date -u +%Y-%m-%d)"
           [[ "$PLACEHOLDERS" == "true" ]] && title="[PLACEHOLDER - DO NOT POST] $title"
           flags=()
