@@ -23,7 +23,7 @@ Real videos are rendered **locally** (your photos/clips stay off GitHub). GitHub
 | 4 | TTS + video + checklist | done |
 | 5 | Actions + Releases | done |
 | 6 | Daily ops scripts + tracker | done |
-| 7 | Weekly growth loop | ongoing |
+| 7 | Weekly growth loop (`docs/ramadan-2027.md`) | ongoing |
 | 8 | Stage 2 (affiliate) | locked until 1,000 followers |
 
 ## Setup (Debian/WSL)
@@ -37,6 +37,7 @@ uv run pytest -q
 ## Daily workflow
 ```bash
 scripts/new_product.sh                                   # 1. type in verifiable facts -> products/<slug>.json
+scripts/new_topic.sh                                     #    or an informational topic (facts + sources) -> topics/<slug>.json
 #   put YOUR photos/clips in input/images/<slug>/ or input/clips/<slug>/ (01_, 02_ ... order)
 uv run tiktok-pipeline script products/<slug>.json       # 2. LLM script + QA  (1-4 min on free models)
 uv run tiktok-pipeline approve <slug>                    # 3. after reading it -> content/scripts/
