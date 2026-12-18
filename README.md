@@ -64,5 +64,3 @@ Set these in `.env` (gitignored). The full list is in [`.env.example`](.env.exam
 ## Docs
 
 [Growth plan](docs/growth-plan.md) · [Ramadan 2027](docs/ramadan-2027.md) · [Troubleshooting](docs/troubleshooting.md)
-
-<sub>Code: [MIT](LICENSE). Caption font: Poppins Bold, SIL OFL 1.1 (`assets/fonts/OFL.txt`), not covered by MIT. Stage 2 (TikTok Shop Affiliate) unlocks at 1,000 followers.</sub>
