@@ -1,0 +1,102 @@
+name: render
+
+# Renders an APPROVED script (content/scripts/<slug>.<lang>.json) to a GitHub Release.
+# No LLM here (scripts are generated + QA'd locally via OmniRoute), so no secrets are needed.
+on:
+  workflow_dispatch:
+    inputs:
+      product:
+        description: "Product path, e.g. products/example-rak-rempah.json"
+        required: true
+        type: string
+      lang:
+        description: "Script language"
+        type: choice
+        options: [ms, en]
+        default: ms
+      placeholders:
+        description: "TEST ONLY: use generated placeholder images if none are committed"
+        type: boolean
+        default: false
+      draft:
+        description: "Create the release as a draft (visible only to you)"
+        type: boolean
+        default: true
+  workflow_call:
+    inputs:
+      product: { required: true, type: string }
+      lang: { required: false, type: string, default: ms }
+      placeholders: { required: false, type: boolean, default: false }
+      draft: { required: false, type: boolean, default: true }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ inputs.product }}-${{ inputs.lang }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PRODUCT: ${{ inputs.product }}
+      LANG_CODE: ${{ inputs.lang }}
+      PLACEHOLDERS: ${{ inputs.placeholders }}
+      DRAFT: ${{ inputs.draft }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate inputs
+        id: v
+        run: |
+          set -euo pipefail
+          [[ "$PRODUCT" =~ ^products/([a-z0-9][a-z0-9-]{1,60})\.json$ ]] || { echo "::error::product must look like products/<slug>.json (got '$PRODUCT')"; exit 1; }
+          slug="${BASH_REMATCH[1]}"
+          [[ "$LANG_CODE" =~ ^(ms|en)$ ]] || { echo "::error::lang must be ms or en"; exit 1; }
+          [[ -f "$PRODUCT" ]] || { echo "::error::$PRODUCT not found"; exit 1; }
+          script="content/scripts/${slug}.${LANG_CODE}.json"
+          [[ -f "$script" ]] || { echo "::error::$script not found — generate + approve locally and commit it first"; exit 1; }
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          ffmpeg -version | head -1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install deps
+        run: uv sync --locked
+
+      - name: Tests
+        run: uv run pytest -q
+
+      - name: Render
+        env:
+          SLUG: ${{ steps.v.outputs.slug }}
+        run: |
+          set -euo pipefail
+          args=(render "$SLUG" --lang "$LANG_CODE")
+          [[ "$PLACEHOLDERS" == "true" ]] && args+=(--placeholders)
+          uv run tiktok-pipeline "${args[@]}"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ steps.v.outputs.slug }}
+        run: |
+          set -euo pipefail
+          rel="output/$SLUG/release"
+          tag="${SLUG}-${LANG_CODE}-$(date -u +%Y%m%d-%H%M)-r${GITHUB_RUN_NUMBER}"
+          title="$SLUG ($LANG_CODE) $(date -u +%Y-%m-%d)"
+          [[ "$PLACEHOLDERS" == "true" ]] && title="[PLACEHOLDER - DO NOT POST] $title"
+          flags=()
+          [[ "$DRAFT" == "true" ]] && flags+=(--draft)
+          gh release create "$tag" "$rel/final.mp4" "$rel/script.json" "$rel/post_checklist.md" \
+            --target "$GITHUB_SHA" --title "$title" --notes-file "$rel/post_checklist.md" "${flags[@]}"
+          echo "### Release \`$tag\` created (draft=$DRAFT)" >> "$GITHUB_STEP_SUMMARY"

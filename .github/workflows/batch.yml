@@ -1,0 +1,62 @@
+name: batch-render
+
+# Renders several approved scripts in parallel (max 2 at a time) via render.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      products:
+        description: "Space-separated product paths; empty = every approved script in content/scripts/"
+        required: false
+        type: string
+        default: ""
+      lang:
+        type: choice
+        options: [ms, en]
+        default: ms
+      placeholders:
+        type: boolean
+        default: false
+      draft:
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: m
+        env:
+          PRODUCTS: ${{ inputs.products }}
+          LANG_CODE: ${{ inputs.lang }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${PRODUCTS// }" ]]; then
+            list=$(ls content/scripts/*."$LANG_CODE".json 2>/dev/null | sed -E "s#content/scripts/(.*)\.$LANG_CODE\.json#products/\1.json#" || true)
+          else
+            list="$PRODUCTS"
+          fi
+          matrix=$(printf '%s\n' $list | jq -R . | jq -cs '{product: .}')
+          [[ "$(jq '.product | length' <<<"$matrix")" -gt 0 ]] || { echo "::error::nothing to render"; exit 1; }
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "Matrix: $matrix"
+
+  render:
+    needs: plan
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    uses: ./.github/workflows/render.yml
+    with:
+      product: ${{ matrix.product }}
+      lang: ${{ inputs.lang }}
+      placeholders: ${{ inputs.placeholders }}
+      draft: ${{ inputs.draft }}
+    permissions:
+      contents: write
