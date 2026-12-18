@@ -37,7 +37,14 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "${PRODUCTS// }" ]]; then
-            list=$(ls content/scripts/*."$LANG_CODE".json 2>/dev/null | sed -E "s#content/scripts/(.*)\.$LANG_CODE\.json#products/\1.json#" || true)
+            list=""
+            for f in content/scripts/*."$LANG_CODE".json; do
+              [[ -e "$f" ]] || continue
+              slug=$(basename "$f" ".$LANG_CODE.json")
+              if [[ -f "products/$slug.json" ]]; then list+="products/$slug.json "
+              elif [[ -f "topics/$slug.json" ]]; then list+="topics/$slug.json "
+              else echo "::warning::no products/ or topics/ file for $f"; fi
+            done
           else
             list="$PRODUCTS"
           fi

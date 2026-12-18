@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       product:
-        description: "Product path, e.g. products/example-rak-rempah.json"
+        description: "Facts path: products/<slug>.json or topics/<slug>.json"
         required: true
         type: string
       lang:
@@ -52,8 +52,8 @@ jobs:
         id: v
         run: |
           set -euo pipefail
-          [[ "$PRODUCT" =~ ^products/([a-z0-9][a-z0-9-]{1,60})\.json$ ]] || { echo "::error::product must look like products/<slug>.json (got '$PRODUCT')"; exit 1; }
-          slug="${BASH_REMATCH[1]}"
+          [[ "$PRODUCT" =~ ^(products|topics)/([a-z0-9][a-z0-9-]{1,60})\.json$ ]] || { echo "::error::product must look like products/<slug>.json or topics/<slug>.json (got '$PRODUCT')"; exit 1; }
+          slug="${BASH_REMATCH[2]}"
           [[ "$LANG_CODE" =~ ^(ms|en)$ ]] || { echo "::error::lang must be ms or en"; exit 1; }
           [[ -f "$PRODUCT" ]] || { echo "::error::$PRODUCT not found"; exit 1; }
           script="content/scripts/${slug}.${LANG_CODE}.json"
@@ -81,7 +81,7 @@ jobs:
           SLUG: ${{ steps.v.outputs.slug }}
         run: |
           set -euo pipefail
-          args=(render "$SLUG" --lang "$LANG_CODE")
+          args=(render "$SLUG" --lang "$LANG_CODE" --product "$PRODUCT")
           [[ "$PLACEHOLDERS" == "true" ]] && args+=(--placeholders)
           uv run tiktok-pipeline "${args[@]}"
 
