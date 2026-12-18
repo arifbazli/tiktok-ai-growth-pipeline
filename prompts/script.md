@@ -14,7 +14,7 @@ on TikTok, e.g. "korang", "barang ni"; `en` = simple Malaysian English).
    ("saya dah guna 30 hari"), "best/terbaik/paling murah/no.1", comparisons with other brands or sellers,
    urgency ("stok terhad", "cepat sebelum habis").
 4. Price: only the exact `price` from the facts, written as `RM<price>`. No discounts, no "murah".
-   Other numbers: only numbers that appear in the facts.
+   Other numbers: only numbers that appear in the facts, or the count of features you list ("3 benda").
 5. Be honest: one segment must say who the product suits AND who it may not suit, based only on
    `audience` and the features (e.g. size).
 6. Spoken words (hook + all segments + cta) must total 35–55 words, counting a price like RM39.90 as

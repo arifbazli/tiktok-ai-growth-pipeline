@@ -67,3 +67,19 @@ def test_fetch_latest_refuses_placeholder(cleanup, tmp_path):
     r = run(["bash", "scripts/fetch_latest.sh", "local", SLUG], env={"POST_DIR": str(tmp_path)})
     assert r.returncode == 2 and "PLACEHOLDER" in r.stderr
     assert list(tmp_path.iterdir()) == []
+
+
+def test_new_topic_requires_sources(tmp_path):
+    slug = "zz-test-topic"
+    answers = "\n".join([slug, "Susun peti", "tips", "Label bekas | pengalaman sendiri",
+                         "tanpa sumber", "Guna 3 zon | pengalaman sendiri", "", "Keluarga kecil", "", ""]) + "\n"
+    try:
+        r = run(["bash", "scripts/new_topic.sh"], answers)
+        assert r.returncode == 0, r.stderr
+        data = json.loads((ROOT / f"topics/{slug}.json").read_text())
+        assert data["kind"] == "topic" and len(data["facts"]) == 2 and "price" not in data
+        assert "add a source" in r.stdout
+    finally:
+        (ROOT / f"topics/{slug}.json").unlink(missing_ok=True)
+        for d in ("images", "clips"):
+            shutil.rmtree(ROOT / f"input/{d}/{slug}", ignore_errors=True)
