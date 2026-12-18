@@ -1,0 +1,50 @@
+{
+  "product_slug": "example-rak-rempah",
+  "generated_at": "2026-12-18T01:26:38+00:00",
+  "script_model": "openrouter/z-ai/glm-5.3:free-low",
+  "qa_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "qa_rounds": 1,
+  "script": {
+    "lang": "ms",
+    "hook": "Rak rempah berputar ni, RM39.90. Berbaloi ke tak?",
+    "segments": [
+      {
+        "text": "Dia dua tingkat, boleh pusing penuh 360 darjah.",
+        "refs": [
+          "f0"
+        ]
+      },
+      {
+        "text": "Muat 16 balang rempah, dan balang tu disertakan sekali.",
+        "refs": [
+          "f1"
+        ]
+      },
+      {
+        "text": "Sesuai untuk dapur kecil yang kurang ruang kabinet. Kalau kabinet korang besar, mungkin tak perlu.",
+        "refs": [
+          "audience"
+        ]
+      }
+    ],
+    "cta": "Korang simpan rempah macam mana? Comment kat bawah.",
+    "on_screen_keyword": "rak rempah berputar dapur kecil",
+    "caption": "Rak rempah berputar dapur kecil\n2 tingkat, pusing 360 darjah, muat 16 balang — RM39.90.\nKorang simpan rempah macam mana?",
+    "hashtags": [
+      "#gadget",
+      "#rakrempah",
+      "#dapurkecil",
+      "#malaysia",
+      "#jujurketak"
+    ]
+  },
+  "qa_history": [
+    {
+      "round": 1,
+      "qa": {
+        "passed": true,
+        "issues": []
+      }
+    }
+  ]
+}
