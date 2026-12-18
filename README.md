@@ -2,7 +2,8 @@
 
 # tiktok-pipeline
 
-**Facts in → TikTok video out.** Malay-first · facts-only · manual posting.
+**Facts in → TikTok video out.**<br>
+Malay-first · facts-only · AI voice & captions · manual posting
 
 [![render](https://github.com/arifbazli/tiktok-pipeline/actions/workflows/render.yml/badge.svg)](https://github.com/arifbazli/tiktok-pipeline/actions/workflows/render.yml)
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
@@ -11,43 +12,56 @@
 
 </div>
 
-## What it does
-
-- **Writes** a 20–30 s Malay script from your facts (LLM via OmniRoute, strict JSON).
-- **Blocks** health claims, guarantees, fake reviews, superlatives and invented numbers or prices (rules + LLM check).
-- **Renders** an AI voice (edge-tts) with burned captions over your photos or clips: 1080×1920 MP4.
-- **Adds AI backgrounds** (optional): behind your real product photo in the hook, and as scenes or fact cards in tips videos. The product itself is never AI-generated.
-- **Hands you** the video plus a post checklist. **You post manually.** No auto-posting.
-
-## How it works
-
 <p align="center">
-  <img src="docs/assets/architecture.svg" alt="1 Facts, 2 AI script, 3 QA check, 4 You approve, 5 Render, 6 Post by hand in TikTok, 7 Track, 8 Review, then back to 1 every week" width="560">
+  <img src="docs/assets/architecture.svg" width="100%"
+       alt="1 Facts → 2 AI script → 3 QA check → 4 Approve → 5 Render → 6 Post by hand in TikTok → 7 Track → 8 Review → back to 1 every week">
 </p>
+
+## Features
+
+| | |
+|---|---|
+| ✍️ **Facts-only scripts** | An LLM (via OmniRoute) writes a 20–30 s Malay script. Every line must cite a fact you supplied. |
+| 🛡️ **QA gate** | Blocks health claims, "dijamin", fake reviews, "terbaik", invented numbers or prices. Rules + an LLM check, 2 rounds max. |
+| 🎙️ **Voice & captions** | `ms-MY` neural voice (edge-tts) with large burned-in captions and a keyword banner. |
+| 🖼️ **AI backgrounds** *(optional)* | Behind your **real** product photo in the hook; scenes or fact cards in tips videos. The product is never AI-made. |
+| 🎬 **TikTok-ready MP4** | 1080×1920 · 25 fps · H.264, checked on every render. Comes with a post checklist. |
+| ✋ **Manual posting** | You post in the TikTok app. No auto-posting, no bots. |
 
 ## Quick start
 
 ```bash
-uv sync && cp .env.example .env        # needs ffmpeg; add OmniRoute key + models
-uv run pytest -q                       # 91 tests
-uv run tiktok-pipeline render example-rak-rempah --placeholders   # demo, no API key
+uv sync && cp .env.example .env     # needs ffmpeg; add OmniRoute key + models
+uv run pytest -q                    # all tests, no network needed
+uv run tiktok-pipeline render example-rak-rempah --placeholders   # demo video, no API key
 ```
 
 ## Daily use
 
 ```bash
-scripts/new_product.sh                                # or scripts/new_topic.sh
-uv run tiktok-pipeline script products/<slug>.json    # script + QA
-uv run tiktok-pipeline approve <slug>                 # after you read it
-uv run tiktok-pipeline images <slug>                  # optional AI backgrounds (IMAGE_MODEL)
-uv run tiktok-pipeline render <slug>                  # your media in input/images|clips/<slug>/
-scripts/fetch_latest.sh                               # copy to POST_DIR → post in TikTok
+scripts/new_product.sh                               # or scripts/new_topic.sh
+uv run tiktok-pipeline script products/<slug>.json   # 1–3  facts → script → QA
+uv run tiktok-pipeline approve <slug>                # 4    after you read it
+uv run tiktok-pipeline images <slug>                 #      optional AI backgrounds
+uv run tiktok-pipeline render <slug>                 # 5    your media in input/images|clips/<slug>/
+scripts/fetch_latest.sh                              # 6    copy to POST_DIR, then post in TikTok
 ```
 
-Log results in `content/tracker.csv` and review them weekly.
+Steps 7–8: log results in `content/tracker.csv` and review them weekly.
+
+## Configuration
+
+Set these in `.env` (gitignored). The full list is in [`.env.example`](.env.example).
+
+| Key | Purpose |
+|---|---|
+| `OMNIROUTE_API_KEY` | LLM + image gateway key |
+| `SCRIPT_MODEL` / `QA_MODEL` | two different text models |
+| `IMAGE_MODEL` | optional; must allow publishing (evaluation-only models are blocked) |
+| `POST_DIR` | folder for videos to post |
 
 ## Docs
 
-[Growth plan](docs/growth-plan.md) · [Ramadan 2027](docs/ramadan-2027.md) · [Troubleshooting](docs/troubleshooting.md) · [`.env.example`](.env.example)
+[Growth plan](docs/growth-plan.md) · [Ramadan 2027](docs/ramadan-2027.md) · [Troubleshooting](docs/troubleshooting.md)
 
-<sub>Caption font: Poppins Bold, SIL OFL 1.1 (`assets/fonts/OFL.txt`). Stage 2 (TikTok Shop Affiliate) unlocks at 1,000 followers.</sub>
+<sub>Caption font: Poppins Bold, SIL OFL 1.1. Stage 2 (TikTok Shop Affiliate) unlocks at 1,000 followers.</sub>
