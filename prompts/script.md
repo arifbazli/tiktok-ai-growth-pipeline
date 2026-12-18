@@ -12,7 +12,7 @@ on TikTok, e.g. "korang", "barang ni"; `en` = simple Malaysian English).
 3. Never write: health/medical/hygiene/safety claims (e.g. sihat, antibakteria, bebas kuman, selamat untuk bayi),
    "guaranteed"/"dijamin"/"confirm"/"100%", reviews, ratings, testimonials, personal-use stories
    ("saya dah guna 30 hari"), "best/terbaik/paling murah/no.1", comparisons with other brands or sellers,
-   urgency ("stok terhad", "cepat sebelum habis").
+   urgency ("stok terhad", "cepat sebelum habis"), or calling the product "viral"/"trending" (not a fact).
 4. Price: only the exact `price` from the facts, written as `RM<price>`. No discounts, no "murah".
    Other numbers: only numbers that appear in the facts, or the count of features you list ("3 benda").
 5. Be honest: one segment must say who the product suits AND who it may not suit, based only on
@@ -22,7 +22,7 @@ on TikTok, e.g. "korang", "barang ni"; `en` = simple Malaysian English).
 
 ## Style
 - Hook (first 2 seconds): use or adapt one of these patterns (fill only with facts):
-  - "Barang viral ni — jujur, berbaloi ke tak?"
+  - "[Produk] ni — jujur, berbaloi ke tak?"
   - "Sebelum beli [produk], tengok 3 benda ni dulu."
   - "[Produk] RM[harga]. Ni apa dia betul-betul buat."
   - "Dapur kecil? Benda ni [fakta saiz]."
@@ -33,6 +33,13 @@ on TikTok, e.g. "korang", "barang ni"; `en` = simple Malaysian English).
 - `caption`: line 1 = search keyword phrase, line 2 = one factual takeaway, line 3 = the question. Max 300 chars.
   Do NOT put hashtags in the caption.
 - `hashtags`: 3–5, format `#word` (no spaces): 1 broad, 2 niche, 1 local, plus `#jujurketak`.
+- `hook_visual`: ONE English prompt (10–25 words) for an AI-generated BACKGROUND shown behind the real product
+  photo during the hook. Describe only a setting that fits the audience (e.g. "tidy small apartment kitchen
+  counter, warm evening light, soft blur"). It must NOT show the product or anything like it, and no people,
+  hands, text, labels, logos or brands. Do not mention the product's name or type.
+  Do not write negatives such as "no people" (the pipeline adds them). Avoid labels, signs, packaging,
+  screens or anything that would contain writing.
+- Segments: do NOT include a `visual` field (the product is shown only with real photos/clips).
 
 ## Output
 Reply with ONLY one JSON object, no markdown, no comments:
@@ -43,7 +50,8 @@ Reply with ONLY one JSON object, no markdown, no comments:
   "cta": "string",
   "on_screen_keyword": "string",
   "caption": "string",
-  "hashtags": ["#a", "#b", "#c"]
+  "hashtags": ["#a", "#b", "#c"],
+  "hook_visual": "string"
 }
 
 ## PRODUCT FACTS

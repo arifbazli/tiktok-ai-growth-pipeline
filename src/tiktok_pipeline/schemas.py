@@ -95,6 +95,8 @@ class Segment(BaseModel):
 
     text: str = Field(min_length=3, max_length=220)
     refs: list[str] = Field(min_length=1, description="Fact ids: name, price, audience, f0..fN")
+    visual: str | None = Field(default=None, max_length=300,
+                               description="Topics only: English prompt for an AI background image")
 
 
 class Script(BaseModel):
@@ -107,6 +109,9 @@ class Script(BaseModel):
     on_screen_keyword: str = Field(min_length=3, max_length=60)
     caption: str = Field(min_length=10, max_length=300)
     hashtags: list[str] = Field(min_length=3, max_length=5)
+    hook_visual: str | None = Field(default=None, max_length=300,
+                                    description="English prompt for the AI background behind the hook "
+                                                "(scene only: never the product, people, text or logos)")
 
     @field_validator("hashtags")
     @classmethod
@@ -123,6 +128,12 @@ class Script(BaseModel):
         """Words as actually spoken (prices expanded: RM39.90 -> 39 ringgit 90 sen)."""
         from .speech import normalize_for_speech
         return len(normalize_for_speech(self.spoken_text()).split())
+
+    def visual_texts(self) -> dict[str, str]:
+        """AI image prompts, keyed by location."""
+        out = {"hook_visual": self.hook_visual} if self.hook_visual else {}
+        out.update({f"segments[{i}].visual": s.visual for i, s in enumerate(self.segments) if s.visual})
+        return out
 
     def checked_texts(self) -> dict[str, str]:
         """Every user-visible/spoken text field, keyed by location."""
@@ -143,6 +154,11 @@ def check_script_against_product(script: Script, product: "Product | Topic") -> 
         unknown = [r for r in seg.refs if r not in valid]
         if unknown:
             problems.append(f"segments[{i}].refs has unknown ids {unknown}; valid ids: {sorted(valid)}")
+    if isinstance(product, Product):
+        with_visual = [i for i, seg in enumerate(script.segments) if seg.visual]
+        if with_visual:
+            problems.append(f"product videos may only use hook_visual; set segments{with_visual}.visual to null "
+                            "(the product is shown with real photos/clips, never AI images)")
     if script.lang != product.lang:
         problems.append(f"lang must be '{product.lang}' (got '{script.lang}')")
     wc = script.word_count()
@@ -154,7 +170,7 @@ def check_script_against_product(script: Script, product: "Product | Topic") -> 
 
 QARule = Literal[
     "health_claim", "guarantee", "fake_testimonial", "unverifiable_superlative",
-    "competitor_bashing", "price_not_in_facts", "invented_fact", "fake_urgency", "other",
+    "competitor_bashing", "price_not_in_facts", "invented_fact", "fake_urgency", "visual_violation", "other",
 ]
 
 

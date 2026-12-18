@@ -34,6 +34,40 @@ _BANNED: list[tuple[str, str]] = [
 ]
 _BANNED_RE = [(rule, re.compile(rf"(?<!\w)(?:{pat})(?!\w)", re.IGNORECASE)) for rule, pat in _BANNED]
 
+# AI image prompts: backgrounds only. No people, no text/logos/brands, never the product itself.
+_VISUAL_BANNED_RE = re.compile(
+    r"(?<!\w)(?:people|persons?|man|men|woman|women|child(?:ren)?|kids?|boys?|girls?|faces?|human|hands?|"
+    r"family|orang|wajah|tangan|logos?|brands?|branded|text|words?|letters?|captions?|labels?|signs?|signage|"
+    r"watermarks?|jenama|tulisan|product|products|packaging|box(?:es)?|price tags?)(?!\w)", re.IGNORECASE)
+_STOPWORDS = {"untuk", "dengan", "yang", "dari", "set", "contoh", "with", "from", "and", "the"}
+
+
+def _name_tokens(product: Product) -> set[str]:
+    words = re.findall(r"[a-zA-Z]{4,}", product.name.lower())
+    return {w for w in words if w not in _STOPWORDS}
+
+
+# "no people", "without text or logos", "tanpa orang" forbid things; they are not violations.
+_NEGATED_RE = re.compile(r"(?<!\w)(?:no|without|tanpa|bukan)\s+[\w-]+(?:\s*(?:,|or|and|atau|dan)\s*[\w-]+)*",
+                         re.IGNORECASE)
+
+
+def visual_check(script: Script, product: Product) -> list[QAIssue]:
+    """Image prompts must describe a scene only. For products they must not name the product."""
+    issues: list[QAIssue] = []
+    name_tokens = _name_tokens(product) if product.kind == "product" else set()
+    for loc, raw in script.visual_texts().items():
+        prompt = _NEGATED_RE.sub(" ", raw)
+        for m in _VISUAL_BANNED_RE.finditer(prompt):
+            issues.append(QAIssue(rule="visual_violation", location=loc, quote=m.group(0),
+                                  reason="AI image prompts must be scenes only: no people, text, logos or products"))
+        hits = sorted(t for t in name_tokens if re.search(rf"(?<!\w){t}(?!\w)", prompt, re.IGNORECASE))
+        if hits:
+            issues.append(QAIssue(rule="visual_violation", location=loc, quote=", ".join(hits),
+                                  reason="AI image must never depict the product; use your real photo instead"))
+    return issues
+
+
 _PRICE_RE = re.compile(r"rm\s?(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s?(?:ringgit)", re.IGNORECASE)
 _NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
 
@@ -67,7 +101,7 @@ def rule_check(script: Script, product: Product) -> list[QAIssue]:
             if _num(m.group(0)) not in allowed_numbers:
                 issues.append(QAIssue(rule="invented_fact", location=loc, quote=m.group(0),
                                       reason="number does not appear in the facts"))
-    return issues
+    return issues + visual_check(script, product)
 
 
 def llm_qa(script: Script, product: Product, chat: ChatFn, model: str) -> QAResult:

@@ -37,17 +37,23 @@ Hook patterns (fill only with facts):
 - `caption`: line 1 = search keyword phrase, line 2 = one factual takeaway, line 3 = the question.
   Max 300 chars. No hashtags in the caption.
 - `hashtags`: 3–5, format `#word`: 1 broad, 2 niche, 1 local or seasonal, plus `#jujurketak`.
+- `hook_visual` and each segment's `visual`: ONE English prompt (10–25 words) for an AI-generated background
+  scene that fits that part (e.g. "neatly organised open fridge shelves with glass containers, soft light").
+  Scenes only: no people, hands, text, labels, logos or brands. Keep a consistent style across all prompts.
+  Do not write negatives such as "no people" (the pipeline adds them). Avoid labels, signs, packaging,
+  screens or anything that would contain writing.
 
 ## Output
 Reply with ONLY one JSON object, no markdown, no comments:
 {
   "lang": "ms",
   "hook": "string",
-  "segments": [{"text": "string", "refs": ["f0"]}],
+  "segments": [{"text": "string", "refs": ["f0"], "visual": "string"}],
   "cta": "string",
   "on_screen_keyword": "string",
   "caption": "string",
-  "hashtags": ["#a", "#b", "#c"]
+  "hashtags": ["#a", "#b", "#c"],
+  "hook_visual": "string"
 }
 
 ## TOPIC FACTS
