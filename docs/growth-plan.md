@@ -164,12 +164,9 @@ Never: buy followers, use engagement pods, run follow/unfollow, or delete and re
 
 ## 9. Ramadan / Raya arc
 
-Ramadan 2027 is expected around early February. **I'll confirm the exact start date from an official Malaysian source before we schedule it.** Seasonal topics only work if the facts behind them are true:
-
-- **About 3 weeks before:** sahur prep, organising the kitchen and fridge, gadgets for quick meals.
-- **During Ramadan:** berbuka prep at home, food storage, cleaning schedules. **No food-safety or health claims.**
-- **About 2 weeks before Raya:** home decluttering, guest-ready checklists, storage for kuih containers.
-- **Post format:** one seasonal video per day during the peak, plus the regular series. Seasonal videos are expected to get more reach; check the tracker rather than assume.
+**Verified (JAKIM e-solat calendar, 18 Dec 2026):** 1 Ramadan 1448 = **Mon 8 Feb 2027**,
+1 Syawal = **Wed 10 Mar 2027**. These are subject to the official moon-sighting announcement, which can shift them by a day.
+Dated timeline, 10 seasonal ideas with hooks (ms + en) and posting-time tests: **[`docs/ramadan-2027.md`](ramadan-2027.md)**.
 
 ## 10. Milestones and what to change if behind
 
