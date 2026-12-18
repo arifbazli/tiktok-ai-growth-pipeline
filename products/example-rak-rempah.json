@@ -1,0 +1,16 @@
+{
+  "slug": "example-rak-rempah",
+  "name": "Rak Rempah Berputar 2 Tingkat (CONTOH)",
+  "features": [
+    "2 tingkat, berputar 360 darjah",
+    "Muat 16 balang rempah (balang disertakan)",
+    "Bahan: plastik ABS",
+    "Saiz: diameter 20 cm, tinggi 23 cm"
+  ],
+  "price": 39.90,
+  "currency": "MYR",
+  "audience": "Rumah sewa dan dapur kecil yang kurang ruang kabinet",
+  "lang": "ms",
+  "niche": "home_kitchen",
+  "_note": "EXAMPLE ONLY. Facts are placeholders for tests; replace with real facts from a product you own."
+}
