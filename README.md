@@ -9,11 +9,12 @@ Malay-first · facts-only · AI voice & captions · manual posting
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![FFmpeg](https://img.shields.io/badge/ffmpeg-1080×1920-007808?logo=ffmpeg&logoColor=white)
 ![Pydantic](https://img.shields.io/badge/pydantic-v2-E92063?logo=pydantic&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 </div>
 
 <p align="center">
-  <img src="docs/assets/architecture.svg" width="100%"
+  <img src="docs/assets/flow-horizontal.svg" width="100%"
        alt="1 Facts → 2 AI script → 3 QA check → 4 Approve → 5 Render → 6 Post by hand in TikTok → 7 Track → 8 Review → back to 1 every week">
 </p>
 
@@ -64,4 +65,4 @@ Set these in `.env` (gitignored). The full list is in [`.env.example`](.env.exam
 
 [Growth plan](docs/growth-plan.md) · [Ramadan 2027](docs/ramadan-2027.md) · [Troubleshooting](docs/troubleshooting.md)
 
-<sub>Caption font: Poppins Bold, SIL OFL 1.1. Stage 2 (TikTok Shop Affiliate) unlocks at 1,000 followers.</sub>
+<sub>Code: [MIT](LICENSE). Caption font: Poppins Bold, SIL OFL 1.1 (`assets/fonts/OFL.txt`), not covered by MIT. Stage 2 (TikTok Shop Affiliate) unlocks at 1,000 followers.</sub>
