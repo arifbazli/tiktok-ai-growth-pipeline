@@ -3,6 +3,8 @@ name = "tiktok-pipeline"
 version = "0.1.0"
 description = "Malay-first TikTok video pipeline (facts-only scripts, QA, edge-tts, ffmpeg)"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "edge-tts>=7.4.2",
