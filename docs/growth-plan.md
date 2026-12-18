@@ -96,7 +96,7 @@ Every hook must be true for the specific product or topic. Fill `[..]` only with
 
 | # | Bahasa Melayu | English |
 |---|---|---|
-| 1 | "Barang viral ni — jujur, berbaloi ke tak?" | "This viral gadget — honestly, worth it or not?" |
+| 1 | "[Produk] ni — jujur, berbaloi ke tak?" | "This [product] — honestly, worth it or not?" |
 | 2 | "Sebelum beli [produk], tengok 3 benda ni dulu." | "Before you buy [product], check these 3 things." |
 | 3 | "[Produk] RM[harga]. Ni apa dia betul-betul buat." | "[Product], RM[price]. Here's what it actually does." |
 | 4 | "Dapur kecil? Benda ni [fakta saiz]." | "Small kitchen? This is [size fact]." |

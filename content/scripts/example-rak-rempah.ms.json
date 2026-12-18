@@ -1,42 +1,54 @@
 {
   "product_slug": "example-rak-rempah",
-  "generated_at": "2026-12-18T01:26:38+00:00",
+  "generated_at": "2026-12-18T02:28:14+00:00",
   "script_model": "openrouter/z-ai/glm-5.3:free-low",
   "qa_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "qa_rounds": 1,
   "script": {
     "lang": "ms",
-    "hook": "Rak rempah berputar ni, RM39.90. Berbaloi ke tak?",
+    "hook": "Rak rempah ni — jujur, berbaloi ke tak?",
     "segments": [
       {
-        "text": "Dia dua tingkat, boleh pusing penuh 360 darjah.",
+        "text": "Dia dua tingkat, dan berputar 360 darjah.",
         "refs": [
           "f0"
-        ]
+        ],
+        "visual": null
       },
       {
-        "text": "Muat 16 balang rempah, dan balang tu disertakan sekali.",
+        "text": "Muat 16 balang rempah, balang pun disertakan.",
         "refs": [
           "f1"
-        ]
+        ],
+        "visual": null
       },
       {
-        "text": "Sesuai untuk dapur kecil yang kurang ruang kabinet. Kalau kabinet korang besar, mungkin tak perlu.",
+        "text": "Saiz dia diameter 20 cm, tinggi 23 cm.",
         "refs": [
+          "f3"
+        ],
+        "visual": null
+      },
+      {
+        "text": "Sesuai untuk dapur kecil, kurang ruang kabinet. Tapi kalau kabinet korang besar, mungkin tak perlu.",
+        "refs": [
+          "f3",
           "audience"
-        ]
+        ],
+        "visual": null
       }
     ],
-    "cta": "Korang simpan rempah macam mana? Comment kat bawah.",
-    "on_screen_keyword": "rak rempah berputar dapur kecil",
-    "caption": "Rak rempah berputar dapur kecil\n2 tingkat, pusing 360 darjah, muat 16 balang — RM39.90.\nKorang simpan rempah macam mana?",
+    "cta": "Korang pakai berapa balang rempah? Cakap kat comment.",
+    "on_screen_keyword": "rak rempah berputar 2 tingkat",
+    "caption": "rak rempah berputar 2 tingkat\nMuat 16 balang rempah, berputar 360 darjah, harga RM39.90.\nKorang pakai berapa balang rempah di rumah?",
     "hashtags": [
-      "#gadget",
-      "#rakrempah",
-      "#dapurkecil",
+      "#homegadgets",
+      "#kitchenorganization",
+      "#spicerack",
       "#malaysia",
       "#jujurketak"
-    ]
+    ],
+    "hook_visual": "cramped small rental kitchen counter with limited cabinet space, warm evening light, soft blur"
   },
   "qa_history": [
     {

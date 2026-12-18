@@ -19,8 +19,13 @@
 | Captions show boxes / wrong font | `assets/fonts/Poppins-Bold.ttf` missing; restore it from git. |
 | Script copies the hook template word for word | Fine to post; or tune `prompts/script.md` in the weekly review. |
 
+| `IMAGES FAILED: ... not allowed for videos you post` | `IMAGE_MODEL` is evaluation-only (NVIDIA trial, FLUX.1-dev, AI Horde). Use a production-licensed model; `--allow-eval` only for tests (video is marked DO NOT POST). |
+| `IMAGES FAILED: image prompts fail QA` | `hook_visual`/`visual` mentions people, text, logos or the product. Regenerate the script. |
+| `IMAGES FAILED: no hook_visual` | Script was made before option B. Run `script` again, then `approve`. |
+| `CONFIG ERROR: missing ... IMAGE_MODEL` | Set `IMAGE_MODEL` in `.env` (see `.env.example`). Without it, hooks use a blurred copy of your photo instead. |
+
 ## Exit codes
-`1` usage/config · `2` QA failed (see `output/<slug>/qa_report.json`) · `3` LLM failed · `4` TTS failed · `5` render failed
+`1` usage/config · `2` QA failed (see `output/<slug>/qa_report.json`) · `3` LLM failed · `4` TTS failed · `5` render failed · `6` AI images failed
 
 ## GitHub Actions
 ```bash

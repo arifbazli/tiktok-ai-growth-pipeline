@@ -16,6 +16,7 @@
 - **Writes** a 20–30 s Malay script from your facts (LLM via OmniRoute, strict JSON).
 - **Blocks** health claims, guarantees, fake reviews, superlatives and invented numbers or prices (rules + LLM check).
 - **Renders** an AI voice (edge-tts) with burned captions over your photos or clips: 1080×1920 MP4.
+- **Adds AI backgrounds** (optional): behind your real product photo in the hook, and as scenes or fact cards in tips videos. The product itself is never AI-generated.
 - **Hands you** the video plus a post checklist. **You post manually.** No auto-posting.
 
 ## How it works
@@ -38,6 +39,7 @@ uv run tiktok-pipeline render example-rak-rempah --placeholders   # demo, no API
 scripts/new_product.sh                                # or scripts/new_topic.sh
 uv run tiktok-pipeline script products/<slug>.json    # script + QA
 uv run tiktok-pipeline approve <slug>                 # after you read it
+uv run tiktok-pipeline images <slug>                  # optional AI backgrounds (IMAGE_MODEL)
 uv run tiktok-pipeline render <slug>                  # your media in input/images|clips/<slug>/
 scripts/fetch_latest.sh                               # copy to POST_DIR → post in TikTok
 ```
