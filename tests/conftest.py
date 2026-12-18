@@ -15,7 +15,7 @@ VALID_SCRIPT = {
         {"text": "Ada 2 tingkat dan boleh pusing 360 darjah.", "refs": ["f0"]},
         {"text": "Muat 16 balang rempah, dan balang memang disertakan sekali.", "refs": ["f1"]},
         {"text": "Bahan plastik ABS, diameter 20 cm, tinggi 23 cm.", "refs": ["f2", "f3"]},
-        {"text": "Sesuai untuk rumah sewa dan dapur kecil. Kalau korang ada lebih 16 jenis rempah, mungkin tak cukup.",
+        {"text": "Sesuai untuk dapur kecil. Lebih 16 jenis rempah? Mungkin tak cukup.",
          "refs": ["audience", "f1"]},
     ],
     "cta": "Korang simpan rempah macam mana? Komen bawah.",

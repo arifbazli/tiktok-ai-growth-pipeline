@@ -17,7 +17,8 @@ on TikTok, e.g. "korang", "barang ni"; `en` = simple Malaysian English).
    Other numbers: only numbers that appear in the facts.
 5. Be honest: one segment must say who the product suits AND who it may not suit, based only on
    `audience` and the features (e.g. size).
-6. Spoken words (hook + all segments + cta) must total 30–80 words. Short sentences, easy to read aloud.
+6. Spoken words (hook + all segments + cta) must total 35–55 words, counting a price like RM39.90 as
+   4 words ("39 ringgit 90 sen"). Short sentences, easy to read aloud. Say the price at most once.
 
 ## Style
 - Hook (first 2 seconds): use or adapt one of these patterns (fill only with facts):

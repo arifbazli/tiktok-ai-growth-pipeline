@@ -73,7 +73,9 @@ class Script(BaseModel):
         return " ".join([self.hook, *(s.text for s in self.segments), self.cta])
 
     def word_count(self) -> int:
-        return len(self.spoken_text().split())
+        """Words as actually spoken (prices expanded: RM39.90 -> 39 ringgit 90 sen)."""
+        from .speech import normalize_for_speech
+        return len(normalize_for_speech(self.spoken_text()).split())
 
     def checked_texts(self) -> dict[str, str]:
         """Every user-visible/spoken text field, keyed by location."""
@@ -83,7 +85,7 @@ class Script(BaseModel):
         return out
 
 
-MIN_WORDS, MAX_WORDS = 30, 80  # ~20-30s of speech
+MIN_WORDS, MAX_WORDS = 35, 55  # spoken words; ms-MY voice at +10% ~= 20-32s
 
 
 def check_script_against_product(script: Script, product: Product) -> None:
