@@ -54,3 +54,12 @@ def load_settings(env_file: Path | None = None) -> Settings:
         voice_ms=os.getenv("TTS_VOICE_MS", "ms-MY-YasminNeural"),
         voice_en=os.getenv("TTS_VOICE_EN", "en-SG-LunaNeural"),
     )
+
+
+def tts_voice(lang: str, env_file: Path | None = None) -> str:
+    """Voice for a language; needs no LLM settings (used by render in CI)."""
+    load_dotenv(env_file or ROOT / ".env", override=False)
+    defaults = {"ms": "ms-MY-YasminNeural", "en": "en-SG-LunaNeural"}
+    if lang not in defaults:
+        raise ConfigError(f"no voice configured for lang '{lang}'")
+    return os.getenv(f"TTS_VOICE_{lang.upper()}", defaults[lang])
