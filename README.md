@@ -1,11 +1,11 @@
 <div align="center">
 
-# tiktok-pipeline
+# tiktok-ai-growth-pipeline
 
-**Facts in → TikTok video out.**<br>
-Malay-first · facts-only · AI voice & captions · manual posting
+**AI-generated Malay TikTok videos to grow to 1,000 followers, then TikTok Shop affiliate.**<br>
+Facts-only guardrails · AI voice, captions & backgrounds · manual posting
 
-[![render](https://github.com/arifbazli/tiktok-pipeline/actions/workflows/render.yml/badge.svg)](https://github.com/arifbazli/tiktok-pipeline/actions/workflows/render.yml)
+[![render](https://github.com/arifbazli/tiktok-ai-growth-pipeline/actions/workflows/render.yml/badge.svg)](https://github.com/arifbazli/tiktok-ai-growth-pipeline/actions/workflows/render.yml)
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![FFmpeg](https://img.shields.io/badge/ffmpeg-1080×1920-007808?logo=ffmpeg&logoColor=white)
 ![Pydantic](https://img.shields.io/badge/pydantic-v2-E92063?logo=pydantic&logoColor=white)
@@ -17,6 +17,8 @@ Malay-first · facts-only · AI voice & captions · manual posting
   <img src="docs/assets/flow-horizontal.svg" width="100%"
        alt="1 Facts → 2 AI script → 3 QA check → 4 Approve → 5 Render → 6 Post by hand in TikTok → 7 Track → 8 Review → back to 1 every week">
 </p>
+
+**Stage 1 (now):** grow to 1,000 followers, no affiliate links. **Stage 2:** TikTok Shop affiliate, unlocks at 1,000 followers.
 
 ## Features
 
