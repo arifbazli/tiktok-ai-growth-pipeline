@@ -9,8 +9,6 @@
 ![FFmpeg](https://img.shields.io/badge/ffmpeg-1080×1920-007808?logo=ffmpeg&logoColor=white)
 ![Pydantic](https://img.shields.io/badge/pydantic-v2-E92063?logo=pydantic&logoColor=white)
 
-<img src="docs/assets/architecture.svg" alt="Flow: 1 Facts, 2 Script, 3 QA Gate, 4 Approve, 5 Render, 6 Post, 7 Track, 8 Review, which loops back to Facts" width="100%">
-
 </div>
 
 ## What it does
@@ -19,6 +17,12 @@
 - **Blocks** health claims, guarantees, fake reviews, superlatives and invented numbers or prices (rules + LLM check).
 - **Renders** an AI voice (edge-tts) with burned captions over your photos or clips: 1080×1920 MP4.
 - **Hands you** the video plus a post checklist. **You post manually.** No auto-posting.
+
+## How it works
+
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="1 Facts, 2 AI script, 3 QA check, 4 You approve, 5 Render, 6 Post by hand in TikTok, 7 Track, 8 Review, then back to 1 every week" width="560">
+</p>
 
 ## Quick start
 
