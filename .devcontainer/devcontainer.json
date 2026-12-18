@@ -1,0 +1,6 @@
+{
+  "name": "tiktok-pipeline",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg && pip install --user uv==0.13.13 && uv sync",
+  "containerEnv": { "UV_LINK_MODE": "copy" }
+}

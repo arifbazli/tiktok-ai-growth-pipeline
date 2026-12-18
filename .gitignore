@@ -1,0 +1,39 @@
+# Python / uv
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv/
+.pytest_cache/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated media
+output/
+*.mp4
+*.mp3
+*.srt
+*.vtt
+*.ass
+
+# Product images: only commit if confirmed owned/licensed (Phase 4 decision)
+input/images/*
+!input/images/.gitkeep
+input/clips/
+
+# Affiliate exports (Stage 2) — may contain tracking links
+affiliate_exports/
+*.affiliate.csv
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
