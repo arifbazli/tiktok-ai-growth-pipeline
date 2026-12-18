@@ -63,3 +63,24 @@ def tts_voice(lang: str, env_file: Path | None = None) -> str:
     if lang not in defaults:
         raise ConfigError(f"no voice configured for lang '{lang}'")
     return os.getenv(f"TTS_VOICE_{lang.upper()}", defaults[lang])
+
+
+@dataclass(frozen=True)
+class ImageSettings:
+    base_url: str
+    api_key: str
+    model: str
+    size: str
+
+
+def load_image_settings(env_file: Path | None = None) -> ImageSettings:
+    """AI images go through OmniRoute's OpenAI-compatible /images/generations by default."""
+    load_dotenv(env_file or ROOT / ".env", override=False)
+    model = os.getenv("IMAGE_MODEL", "").strip()
+    base_url = os.getenv("IMAGE_BASE_URL", os.getenv("OMNIROUTE_BASE_URL", _DEFAULT_URLS["omniroute"])).rstrip("/")
+    api_key = os.getenv("IMAGE_API_KEY", os.getenv("OMNIROUTE_API_KEY", ""))
+    missing = [n for n, v in [("IMAGE_MODEL", model), ("IMAGE_API_KEY or OMNIROUTE_API_KEY", api_key)] if not v]
+    if missing:
+        raise ConfigError(f"missing settings in .env: {', '.join(missing)}")
+    return ImageSettings(base_url=base_url, api_key=api_key, model=model,
+                         size=os.getenv("IMAGE_SIZE", "768x1344"))
